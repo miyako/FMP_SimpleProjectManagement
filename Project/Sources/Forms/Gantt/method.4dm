@@ -1,3 +1,5 @@
+// Form-level events only; the list box events are handled by
+// ObjectMethods/lbGantt.4dm.
 Case of
 	: (FORM Event.code=On Load)
 		If (Undefined(Form.windowStart))
@@ -5,8 +7,4 @@ Case of
 		End if
 		Form.selected:=Null
 		Gantt_Refresh
-	: (FORM Event.code=On Selection Change)
-		Gantt_SyncButtons
-	: (FORM Event.code=On Double Clicked)
-		Gantt_DoubleClick
 End case
