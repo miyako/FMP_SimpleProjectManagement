@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_SimpleProjectManagement" uuid="B0000000000000000000000000000000" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Tasks" uuid="A0010000000000000000000000000000" id="1">
+		<field name="id" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="sortMain" uuid="F0010002000000000000000000000000" type="3" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 工程.nSortMain - project group number; every row of one project shares it</comment>
+			</field_extra>
+		</field>
+		<field name="sortSub" uuid="F0010003000000000000000000000000" type="3" id="3">
+			<field_extra>
+				<comment format="text">FileMaker 工程.nSortSub - 1 marks the project header row, 2+ are its tasks</comment>
+			</field_extra>
+		</field>
+		<field name="isExpanded" uuid="F0010004000000000000000000000000" type="1" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 工程.nFlg_Expand - whether the project header row shows its tasks</comment>
+			</field_extra>
+		</field>
+		<field name="projectName" uuid="F0010005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 工程.tプロジェクト名</comment>
+			</field_extra>
+		</field>
+		<field name="taskName" uuid="F0010006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">FileMaker 工程.t作業名</comment>
+			</field_extra>
+		</field>
+		<field name="dateStart" uuid="F0010007000000000000000000000000" type="8" id="7">
+			<field_extra>
+				<comment format="text">FileMaker 工程.d開始日</comment>
+			</field_extra>
+		</field>
+		<field name="dateEnd" uuid="F0010008000000000000000000000000" type="8" id="8">
+			<field_extra>
+				<comment format="text">FileMaker 工程.d終了日</comment>
+			</field_extra>
+		</field>
+		<field name="notes" uuid="F0010009000000000000000000000000" type="14" id="9">
+			<field_extra>
+				<comment format="text">FileMaker 工程.t備考</comment>
+			</field_extra>
+		</field>
+		<field name="assignee" uuid="F001000A000000000000000000000000" type="10" limiting_length="255" id="10">
+			<field_extra>
+				<comment format="text">FileMaker 工程.t担当者 - stored on the project header row</comment>
+			</field_extra>
+		</field>
+		<field name="colorID" uuid="F001000B000000000000000000000000" type="4" id="11">
+			<field_extra>
+				<comment format="text">FileMaker 工程.Fk_カラー設定 - FK to Colors</comment>
+			</field_extra>
+		</field>
+		<field name="isFinished" uuid="F001000C000000000000000000000000" type="1" id="12">
+			<field_extra>
+				<comment format="text">FileMaker 工程.nFlg_Finish</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0010001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text"><![CDATA[Port of the FileMaker 工程 table. One table holds both project header rows (sortSub=1) and task rows (sortSub>1), like the original.]]></comment>
+		</table_extra>
+	</table>
+	<table name="Colors" uuid="A0020000000000000000000000000000" id="2">
+		<field name="id" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="F0020002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">FileMaker カラー一覧.tカラー名</comment>
+			</field_extra>
+		</field>
+		<field name="code" uuid="F0020003000000000000000000000000" type="10" limiting_length="2" id="3">
+			<field_extra>
+				<comment format="text">FileMaker カラー一覧.rObj - the FileMaker color swatch code</comment>
+			</field_extra>
+		</field>
+		<field name="rgb" uuid="F0020004000000000000000000000000" type="10" limiting_length="7" id="4">
+			<field_extra>
+				<comment format="text">Port addition: hex color used by the 4D UI; approximates the FileMaker swatch</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="id" field_uuid="F0020001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">Port of the FileMaker カラー一覧 table.</comment>
+		</table_extra>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="color" name_1toN="tasks" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F001000B000000000000000000000000" name="colorID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Tasks"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="id">
+				<table_ref uuid="A0020000000000000000000000000000" name="Colors"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="id">
+			<table_ref uuid="A0010000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C001000B000000000000000000000000" type="3">
+		<field_ref uuid="F001000B000000000000000000000000" name="colorID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Tasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="id">
+			<table_ref uuid="A0020000000000000000000000000000" name="Colors"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>

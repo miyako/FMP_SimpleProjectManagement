@@ -1,0 +1,192 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 446,
+	"windowMinHeight": 330,
+	"windowMaxWidth": 446,
+	"windowMaxHeight": 330,
+	"rightMargin": 16,
+	"bottomMargin": 22,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "工程の編集",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"lblProject": {
+					"type": "text",
+					"text": "プロジェクト",
+					"left": 16,
+					"top": 24,
+					"width": 90,
+					"height": 20
+				},
+				"dropProject": {
+					"type": "dropdown",
+					"dataSource": "Form.dropProject",
+					"dataSourceTypeHint": "object",
+					"left": 110,
+					"top": 22,
+					"width": 250,
+					"height": 22,
+					"method": "ObjectMethods/dropProject.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"inpNewProject": {
+					"type": "input",
+					"dataSource": "Form.projectNameNew",
+					"dataSourceTypeHint": "text",
+					"left": 110,
+					"top": 50,
+					"width": 250,
+					"height": 22,
+					"multiline": "no",
+					"placeholder": "新しいプロジェクト名",
+					"visibility": "hidden"
+				},
+				"lblTask": {
+					"type": "text",
+					"text": "作業名",
+					"left": 16,
+					"top": 82,
+					"width": 90,
+					"height": 20
+				},
+				"inpTask": {
+					"type": "input",
+					"dataSource": "Form.taskName",
+					"dataSourceTypeHint": "text",
+					"left": 110,
+					"top": 80,
+					"width": 250,
+					"height": 22,
+					"multiline": "no"
+				},
+				"lblStart": {
+					"type": "text",
+					"text": "開始日",
+					"left": 16,
+					"top": 110,
+					"width": 90,
+					"height": 20
+				},
+				"lblEnd": {
+					"type": "text",
+					"text": "終了日",
+					"left": 250,
+					"top": 110,
+					"width": 50,
+					"height": 20
+				},
+				"inpStart": {
+					"type": "input",
+					"dataSource": "Form.dateStart",
+					"dataSourceTypeHint": "date",
+					"left": 110,
+					"top": 108,
+					"width": 120,
+					"height": 22,
+					"dateFormat": "systemShort"
+				},
+				"inpEnd": {
+					"type": "input",
+					"dataSource": "Form.dateEnd",
+					"dataSourceTypeHint": "date",
+					"left": 310,
+					"top": 108,
+					"width": 120,
+					"height": 22,
+					"dateFormat": "systemShort"
+				},
+				"lblAssignee": {
+					"type": "text",
+					"text": "担当者",
+					"left": 16,
+					"top": 138,
+					"width": 90,
+					"height": 20
+				},
+				"inpAssignee": {
+					"type": "input",
+					"dataSource": "Form.assignee",
+					"dataSourceTypeHint": "text",
+					"left": 110,
+					"top": 136,
+					"width": 250,
+					"height": 22,
+					"multiline": "no",
+					"visibility": "hidden"
+				},
+				"lblColor": {
+					"type": "text",
+					"text": "カラー",
+					"left": 16,
+					"top": 166,
+					"width": 90,
+					"height": 20
+				},
+				"dropColor": {
+					"type": "dropdown",
+					"dataSource": "Form.dropColor",
+					"dataSourceTypeHint": "object",
+					"left": 110,
+					"top": 164,
+					"width": 250,
+					"height": 22
+				},
+				"lblNotes": {
+					"type": "text",
+					"text": "備考",
+					"left": 16,
+					"top": 194,
+					"width": 90,
+					"height": 20
+				},
+				"inpNotes": {
+					"type": "input",
+					"dataSource": "Form.notes",
+					"dataSourceTypeHint": "text",
+					"left": 110,
+					"top": 192,
+					"width": 320,
+					"height": 70,
+					"multiline": "yes",
+					"wordwrap": "normal"
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 110,
+					"top": 278,
+					"width": 100,
+					"height": 28,
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnCancel": {
+					"type": "button",
+					"text": "キャンセル",
+					"left": 220,
+					"top": 278,
+					"width": 100,
+					"height": 28,
+					"action": "cancel"
+				}
+			}
+		}
+	]
+}
