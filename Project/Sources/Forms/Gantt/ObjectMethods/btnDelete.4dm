@@ -4,7 +4,11 @@ If (FORM Event.code=On Clicked)
 	End if
 
 	var $confirm : Boolean
-	$confirm:=(Form.selected.isProject ? Confirm("このプロジェクトとその作業をすべて削除しますか？") : Confirm("この作業を削除しますか？"))
+	If (Form.selected.isProject)
+		$confirm:=Confirm("このプロジェクトとその作業をすべて削除しますか？")
+	Else
+		$confirm:=Confirm("この作業を削除しますか？")
+	End if
 	If (Not($confirm))
 		return
 	End if

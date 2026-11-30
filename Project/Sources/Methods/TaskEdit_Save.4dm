@@ -1,10 +1,8 @@
 // Validates and saves the TaskEdit dialog. Returns True when the dialog may close.
+#DECLARE -> $ok : Boolean
 
 var $t : 4D.Entity
 var $colorID : Integer
-var $ok : Boolean
-
-$ok:=True
 
 If ((Form.dropColor.index<0) || (Form.dateStart=!00/00/00!) || (Form.dateEnd=!00/00/00!))
 	ALERT("カラーと開始日・終了日を入力してください。")
