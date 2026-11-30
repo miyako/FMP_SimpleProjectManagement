@@ -18,6 +18,7 @@ ASSERT($form.isNew=False; "edit mode detected")
 ASSERT($form.entity.taskName="企画検討"; "entity loaded")
 ASSERT($form.dropColor.index=1; "color dropdown positioned on グリーン")
 ASSERT($form.dropProject.index=0; "project dropdown positioned on own project")
+ASSERT(Not(OBJECT Get enabled(*; "dropProject")); "edit mode locks the project popup")
 ASSERT($form.taskName="企画検討"; "task name bound")
 ASSERT($form.dateStart=!2024-01-10!; "start date bound")
 FORM UNLOAD
@@ -97,15 +98,24 @@ ASSERT($t.projectName="テスト新規プロジェクト"; "project name saved")
 ASSERT($t.assignee="佐藤"; "assignee saved on header")
 ASSERT(ds.Tasks.query("sortMain = :1 AND sortSub > 1"; $maxMain).length=0; "empty task name creates header only")
 
-// presets from a double click on an empty Gantt cell: project pre-selected,
-// dates start on the clicked day
+// presets from a selected row or a double click on an empty Gantt cell:
+// project pre-selected and locked, dates start on the clicked day
 FORM LOAD("TaskEdit"; $form)
 $form.taskID:=-1
 $form.preset:=New object("projectName"; "2024○○○○ゼリー "; "dateStart"; !2024-03-01!)
 TaskEdit_Init
 ASSERT($form.dropProject.index=0; "preset selects the row's project in the dropdown")
+ASSERT(Not(OBJECT Get enabled(*; "dropProject")); "preset locks the project popup")
 ASSERT($form.dateStart=!2024-03-01!; "preset sets the start date")
 ASSERT($form.dateEnd=!2024-03-01!; "preset sets the end date")
+FORM UNLOAD
+
+// no preset (追加 with no selection): the popup stays enabled for choosing
+$form:=New object()  // must not inherit the preset from the block above
+FORM LOAD("TaskEdit"; $form)
+$form.taskID:=-1
+TaskEdit_Init
+ASSERT(OBJECT Get enabled(*; "dropProject"); "no preset leaves the project popup enabled")
 FORM UNLOAD
 
 LOG EVENT(Into system standard outputs; "PASS test_editor")

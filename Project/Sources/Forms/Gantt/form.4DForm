@@ -577,7 +577,8 @@
                 "text": "31"
               }
             }
-          ]
+          ],
+          "selectionMode": "single"
         },
         "btnEdit": {
           "type": "button",

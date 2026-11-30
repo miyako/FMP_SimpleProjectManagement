@@ -47,7 +47,11 @@ including the trailing space of `2024○○○○ゼリー `).
   header row; an empty task name creates the project header only.
 - **Selection-aware buttons** — 編集 is enabled while a task row is
   selected, 削除 while any row is selected; both disable when the rows are
-  rebuilt (which clears the selection).
+  rebuilt (which clears the selection). The list is single-select.
+- **Project popup lock** — opened from a selected row (追加 with a
+  selection, 編集, or a double click on a cell), the dialog pre-selects
+  that row's project and disables the popup; opened from 追加 with no
+  selection, the popup stays enabled for choosing a project.
 - **削除** deletes a task row, or the whole project (header + tasks) for a
   project row, after confirmation.
 

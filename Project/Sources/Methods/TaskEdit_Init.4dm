@@ -51,14 +51,19 @@ Form.dateEnd:=Current date
 If (Form.isNew)
 	OBJECT SET VISIBLE(*; "inpNewProject"; False)
 	OBJECT SET VISIBLE(*; "inpAssignee"; False)
+	// enabled unless a preset locks it (the state persists across FORM LOAD
+	// instances of the same form, so never rely on the default)
+	OBJECT SET ENABLED(*; "dropProject"; True)
 	If (Not(Undefined(Form.preset)))
-		// presets from a double click on a Gantt cell: pre-select the row's
-		// project and start the task on the clicked day
+		// presets from a selected row or a double click on a Gantt cell:
+		// pre-select the row's project, start the task on the clicked day,
+		// and lock the popup (the target project is already decided)
 		If (Not(Undefined(Form.preset.projectName)))
 			$idx:=Form.dropProject.values.indexOf(Form.preset.projectName)
 			If ($idx>=0)
 				Form.dropProject.index:=$idx
 			End if
+			OBJECT SET ENABLED(*; "dropProject"; False)
 		End if
 		If (Not(Undefined(Form.preset.dateStart)))
 			Form.dateStart:=Form.preset.dateStart
@@ -103,5 +108,8 @@ Else
 				Form.dropProject.index:=$idx
 			End if
 		End if
+		// editing an existing task: the project is fixed (moving a task
+		// between projects is not part of the original app)
+		OBJECT SET ENABLED(*; "dropProject"; False)
 	End if
 End if
