@@ -68,7 +68,15 @@ Tested on 4D 21.2 LTS build 100691/100694 (macOS).
    the same project methods the handlers call — the handlers were
    refactored into `Gantt_ShiftWindow` / `Gantt_ToggleExpand` so the test
    path and the button path share one implementation.
-7. **The list box clears `Form.selected` when rows are rebuilt.** After a
+7. **List box columns are enterable by default** (official docs,
+   properties_Entry). In a display grid like this Gantt every cell shows a
+   computed property of a detached row object (`This.label`, `This.blank`),
+   so an edit would write into `Form.rows` only — never saved, silently
+   discarded by the next refresh — and a double-click would start cell
+   editing instead of opening the task editor. All 33 columns therefore
+   declare `"enterable": false`; `On Double Clicked` still fires on
+   non-enterable columns.
+8. **The list box clears `Form.selected` when rows are rebuilt.** After a
    toggle + refresh the selection binding writes Null back. Real
    double-clicks re-select first, so the app is unaffected — but test
    drivers must re-select before acting again.
