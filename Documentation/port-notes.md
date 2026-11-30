@@ -77,9 +77,12 @@ Tested on 4D 21.2 LTS build 100691/100694 (macOS).
    declare `"enterable": false`; `On Double Clicked` still fires on
    non-enterable columns.
 8. **The list box clears `Form.selected` when rows are rebuilt.** After a
-   toggle + refresh the selection binding writes Null back. Real
-   double-clicks re-select first, so the app is unaffected — but test
-   drivers must re-select before acting again.
+   toggle + refresh the selection binding writes Null back. `Gantt_Refresh`
+   therefore remembers the selected row id, rebuilds and re-selects it
+   (`LISTBOX SELECT ROW` — needs a form window, so it is guarded with
+   `Current form window#0` for windowless offscreen renders). The
+   ◀ / 今日 / ▶ buttons are `"focusable": false` so clicking them leaves
+   the focus and the highlight in the list box.
 
 ## 4D findings worth reusing
 
