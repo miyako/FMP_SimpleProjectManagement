@@ -22,6 +22,12 @@ Tested on 4D 21.2 LTS build 100691/100694 (macOS).
   rendered; the original's 43 covered a 6-week window.
 - **System globals → form state.** The original's window start date and
   selection live in `Form.windowStart` / `Form.selected`.
+- **The Gantt opens on the data, not on today.** The original computes the
+  grid extent from `cnMin`/`cnMax`; a naive port that defaults the window to
+  `Current date` shows an (almost) empty grid whenever the sample data is
+  from a past year — the first-launch report this note was written after.
+  `Gantt_DefaultWindowStart` opens on `min(dateStart)` (today only when the
+  table is empty); `今日` still jumps to today.
 - **Audit columns dropped; `nFlg_Finish` kept** in the schema for fidelity
   (the sample UI never uses it). The `c1` flag column of the original is
   ignored.

@@ -44,5 +44,10 @@ For ($i; 0; $rows.length-1)
 End for
 ASSERT($found=1; "only the expanded project lists its tasks")
 
+// default window: today's 31-day window holds no sample task (data spans
+// 2024-2028), so the Gantt must open on the earliest task date instead
+ASSERT(Gantt_DefaultWindowStart=ds.Tasks.all().min("dateStart"); "default window falls back to the data range")
+ASSERT(Gantt_DefaultWindowStart<!2025-01-01!; "default window is not today for past-only samples")
+
 LOG EVENT(Into system standard outputs; "PASS test_all")
 QUIT 4D

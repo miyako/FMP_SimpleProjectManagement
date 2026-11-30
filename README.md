@@ -32,6 +32,9 @@ including the trailing space of `2024○○○○ゼリー `).
   persisted, like the original's `nFlg_Expand`).
 - **31-day window** — `◀ / 今日 / ▶` shift the window by ±7 days or jump to
   today; day headers and the `yyyy/MM/dd - yyyy/MM/dd` range label update.
+  Like the original's data-centric grid (`cnMin`/`cnMax`), a fresh open
+  lands on the first month of the data, not on today — so the sample's
+  2024 projects are visible immediately.
 - **Per-cell coloring** — each day cell is filled with the task's palette
   color on working days inside `開始日…終了日`, with weekend shading
   (`#F2F2F2`) and a neutral fallback for unassigned colors.

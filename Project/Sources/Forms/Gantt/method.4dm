@@ -1,7 +1,7 @@
 Case of
 	: (FORM Event.code=On Load)
 		If (Undefined(Form.windowStart))
-			Form.windowStart:=Current date
+			Form.windowStart:=Gantt_DefaultWindowStart
 		End if
 		Form.selected:=Null
 		Gantt_Refresh
