@@ -3,13 +3,14 @@ If (FORM Event.code=On Clicked)
 		return
 	End if
 
-	var $confirm : Boolean
+	// CONFIRM returns no value - it sets the OK system variable
+	// (1 = OK clicked, 0 = Cancel clicked)
 	If (Form.selected.isProject)
-		$confirm:=Confirm("このプロジェクトとその作業をすべて削除しますか？")
+		Confirm("このプロジェクトとその作業をすべて削除しますか？")
 	Else
-		$confirm:=Confirm("この作業を削除しますか？")
+		Confirm("この作業を削除しますか？")
 	End if
-	If (Not($confirm))
+	If (OK=0)
 		return
 	End if
 

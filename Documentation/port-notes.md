@@ -92,6 +92,11 @@ Tested on 4D 21.2 LTS build 100691/100694 (macOS).
   parenthesize: `ASSERT($x=($n+1); …)`. The LSP does not flag it.
 - **`Is Null date` / `Is Undefined` are not commands** (compile syntax
   errors). Use `($d=!00/00/00!)` and `Undefined($x)`.
+- **`CONFIRM` returns no value** — it sets the `OK` system variable
+  (1 = OK, 0 = Cancel; official docs example uses `If(OK=1)`). Assigning
+  its "result" (`$b:=Confirm(…)`) passes both LSP toolchains silently and
+  yields nothing at runtime, so the guarded branch never runs. Use
+  `Confirm(…)` as a statement, then test `OK`.
 - **ORDA deletion is `.drop()`**, not `.delete()`.
 - **`TEXT TO DOCUMENT` rejects absolute POSIX paths** ("A valid posix path
   was expected") in this context; `File("/abs/path").setText(…)` works.
