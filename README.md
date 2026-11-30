@@ -48,6 +48,10 @@ including the trailing space of `2024○○○○ゼリー `).
 - **Selection-aware buttons** — 編集 is enabled while a task row is
   selected, 削除 while any row is selected; both disable when the rows are
   rebuilt (which clears the selection). The list is single-select.
+- **Stable selection** — the ◀ / 今日 / ▶ buttons are not focusable, so
+  clicking them leaves the focus (and the highlight) in the list box, and
+  `Gantt_Refresh` re-selects the previously selected row after rebuilding
+  the rows, so the selection also survives a window shift.
 - **Project popup lock** — opened from a selected row (追加 with a
   selection, 編集, or a double click on a cell), the dialog pre-selects
   that row's project and disables the popup; opened from 追加 with no
