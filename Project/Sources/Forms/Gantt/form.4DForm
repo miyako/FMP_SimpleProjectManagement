@@ -1,708 +1,708 @@
 {
-  "$4d": {
-    "version": "1",
-    "kind": "form"
-  },
-  "windowSizingX": "fixed",
-  "windowSizingY": "fixed",
-  "windowMinWidth": 1034,
-  "windowMinHeight": 610,
-  "windowMaxWidth": 1034,
-  "windowMaxHeight": 610,
-  "rightMargin": 16,
-  "bottomMargin": 22,
-  "events": [
-    "onLoad"
-  ],
-  "windowTitle": "簡易プロジェクト管理",
-  "destination": "detailScreen",
-  "method": "method.4dm",
-  "pages": [
-    {
-      "objects": {}
-    },
-    {
-      "objects": {
-        "btnPrev": {
-          "type": "button",
-          "text": "◀",
-          "left": 16,
-          "top": 16,
-          "width": 36,
-          "height": 24,
-          "method": "ObjectMethods/btnPrev.4dm",
-          "events": [
-            "onClick"
-          ],
-          "focusable": false
-        },
-        "btnToday": {
-          "type": "button",
-          "text": "今日",
-          "left": 60,
-          "top": 16,
-          "width": 70,
-          "height": 24,
-          "method": "ObjectMethods/btnToday.4dm",
-          "events": [
-            "onClick"
-          ],
-          "focusable": false
-        },
-        "btnNext": {
-          "type": "button",
-          "text": "▶",
-          "left": 138,
-          "top": 16,
-          "width": 36,
-          "height": 24,
-          "method": "ObjectMethods/btnNext.4dm",
-          "events": [
-            "onClick"
-          ],
-          "focusable": false
-        },
-        "rangeText": {
-          "type": "input",
-          "dataSource": "Form.rangeText",
-          "dataSourceTypeHint": "text",
-          "enterable": false,
-          "focusable": false,
-          "borderStyle": "none",
-          "hideFocusRing": true,
-          "left": 190,
-          "top": 18,
-          "width": 220,
-          "height": 20,
-          "multiline": "no"
-        },
-        "btnAdd": {
-          "type": "button",
-          "text": "追加",
-          "left": 790,
-          "top": 16,
-          "width": 70,
-          "height": 24,
-          "method": "ObjectMethods/btnAdd.4dm",
-          "events": [
-            "onClick"
-          ]
-        },
-        "btnDelete": {
-          "type": "button",
-          "text": "削除",
-          "left": 938,
-          "top": 16,
-          "width": 70,
-          "height": 24,
-          "method": "ObjectMethods/btnDelete.4dm",
-          "events": [
-            "onClick"
-          ]
-        },
-        "lbGantt": {
-          "type": "listbox",
-          "listboxType": "collection",
-          "dataSource": "Form.rows",
-          "currentItemSource": "Form.selected",
-          "rowHeight": "24px",
-          "verticalAlign": "middle",
-          "resizingMode": "legacy",
-          "scrollbarHorizontal": "hidden",
-          "scrollbarVertical": "automatic",
-          "hideExtraBlankRows": true,
-          "lockedColumnCount": 2,
-          "left": 16,
-          "top": 48,
-          "width": 1002,
-          "height": 540,
-          "method": "ObjectMethods/lbGantt.4dm",
-          "events": [
-            "onDoubleClick",
-            "onSelectionChange"
-          ],
-          "selectionMode": "single",
-          "columns": [
-            {
-              "name": "colLabel",
-              "dataSource": "This.label",
-              "enterable": false,
-              "width": 230,
-              "minWidth": 230,
-              "truncateMode": "none",
-              "rowStyleSource": "This.rowStyle",
-              "header": {
-                "name": "hdrLabel",
-                "text": "プロジェクト / 作業"
-              },
-              "footer": {
-                "name": "Footer1"
-              }
-            },
-            {
-              "name": "colAssignee",
-              "dataSource": "This.assignee",
-              "enterable": false,
-              "width": 90,
-              "minWidth": 90,
-              "truncateMode": "none",
-              "header": {
-                "name": "hdrAssignee",
-                "text": "担当者"
-              },
-              "footer": {
-                "name": "Footer2"
-              }
-            },
-            {
-              "name": "colDay01",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill01",
-              "header": {
-                "name": "hdrDay01",
-                "text": "1"
-              },
-              "footer": {
-                "name": "Footer3"
-              }
-            },
-            {
-              "name": "colDay02",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill02",
-              "header": {
-                "name": "hdrDay02",
-                "text": "2"
-              },
-              "footer": {
-                "name": "Footer4"
-              }
-            },
-            {
-              "name": "colDay03",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill03",
-              "header": {
-                "name": "hdrDay03",
-                "text": "3"
-              },
-              "footer": {
-                "name": "Footer5"
-              }
-            },
-            {
-              "name": "colDay04",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill04",
-              "header": {
-                "name": "hdrDay04",
-                "text": "4"
-              },
-              "footer": {
-                "name": "Footer6"
-              }
-            },
-            {
-              "name": "colDay05",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill05",
-              "header": {
-                "name": "hdrDay05",
-                "text": "5"
-              },
-              "footer": {
-                "name": "Footer7"
-              }
-            },
-            {
-              "name": "colDay06",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill06",
-              "header": {
-                "name": "hdrDay06",
-                "text": "6"
-              },
-              "footer": {
-                "name": "Footer8"
-              }
-            },
-            {
-              "name": "colDay07",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill07",
-              "header": {
-                "name": "hdrDay07",
-                "text": "7"
-              },
-              "footer": {
-                "name": "Footer9"
-              }
-            },
-            {
-              "name": "colDay08",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill08",
-              "header": {
-                "name": "hdrDay08",
-                "text": "8"
-              },
-              "footer": {
-                "name": "Footer10"
-              }
-            },
-            {
-              "name": "colDay09",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill09",
-              "header": {
-                "name": "hdrDay09",
-                "text": "9"
-              },
-              "footer": {
-                "name": "Footer11"
-              }
-            },
-            {
-              "name": "colDay10",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill10",
-              "header": {
-                "name": "hdrDay10",
-                "text": "10"
-              },
-              "footer": {
-                "name": "Footer12"
-              }
-            },
-            {
-              "name": "colDay11",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill11",
-              "header": {
-                "name": "hdrDay11",
-                "text": "11"
-              },
-              "footer": {
-                "name": "Footer13"
-              }
-            },
-            {
-              "name": "colDay12",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill12",
-              "header": {
-                "name": "hdrDay12",
-                "text": "12"
-              },
-              "footer": {
-                "name": "Footer14"
-              }
-            },
-            {
-              "name": "colDay13",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill13",
-              "header": {
-                "name": "hdrDay13",
-                "text": "13"
-              },
-              "footer": {
-                "name": "Footer15"
-              }
-            },
-            {
-              "name": "colDay14",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill14",
-              "header": {
-                "name": "hdrDay14",
-                "text": "14"
-              },
-              "footer": {
-                "name": "Footer16"
-              }
-            },
-            {
-              "name": "colDay15",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill15",
-              "header": {
-                "name": "hdrDay15",
-                "text": "15"
-              },
-              "footer": {
-                "name": "Footer17"
-              }
-            },
-            {
-              "name": "colDay16",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill16",
-              "header": {
-                "name": "hdrDay16",
-                "text": "16"
-              },
-              "footer": {
-                "name": "Footer18"
-              }
-            },
-            {
-              "name": "colDay17",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill17",
-              "header": {
-                "name": "hdrDay17",
-                "text": "17"
-              },
-              "footer": {
-                "name": "Footer19"
-              }
-            },
-            {
-              "name": "colDay18",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill18",
-              "header": {
-                "name": "hdrDay18",
-                "text": "18"
-              },
-              "footer": {
-                "name": "Footer20"
-              }
-            },
-            {
-              "name": "colDay19",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill19",
-              "header": {
-                "name": "hdrDay19",
-                "text": "19"
-              },
-              "footer": {
-                "name": "Footer21"
-              }
-            },
-            {
-              "name": "colDay20",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill20",
-              "header": {
-                "name": "hdrDay20",
-                "text": "20"
-              },
-              "footer": {
-                "name": "Footer22"
-              }
-            },
-            {
-              "name": "colDay21",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill21",
-              "header": {
-                "name": "hdrDay21",
-                "text": "21"
-              },
-              "footer": {
-                "name": "Footer23"
-              }
-            },
-            {
-              "name": "colDay22",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill22",
-              "header": {
-                "name": "hdrDay22",
-                "text": "22"
-              },
-              "footer": {
-                "name": "Footer24"
-              }
-            },
-            {
-              "name": "colDay23",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill23",
-              "header": {
-                "name": "hdrDay23",
-                "text": "23"
-              },
-              "footer": {
-                "name": "Footer25"
-              }
-            },
-            {
-              "name": "colDay24",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill24",
-              "header": {
-                "name": "hdrDay24",
-                "text": "24"
-              },
-              "footer": {
-                "name": "Footer26"
-              }
-            },
-            {
-              "name": "colDay25",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill25",
-              "header": {
-                "name": "hdrDay25",
-                "text": "25"
-              },
-              "footer": {
-                "name": "Footer27"
-              }
-            },
-            {
-              "name": "colDay26",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill26",
-              "header": {
-                "name": "hdrDay26",
-                "text": "26"
-              },
-              "footer": {
-                "name": "Footer28"
-              }
-            },
-            {
-              "name": "colDay27",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill27",
-              "header": {
-                "name": "hdrDay27",
-                "text": "27"
-              },
-              "footer": {
-                "name": "Footer29"
-              }
-            },
-            {
-              "name": "colDay28",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill28",
-              "header": {
-                "name": "hdrDay28",
-                "text": "28"
-              },
-              "footer": {
-                "name": "Footer30"
-              }
-            },
-            {
-              "name": "colDay29",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill29",
-              "header": {
-                "name": "hdrDay29",
-                "text": "29"
-              },
-              "footer": {
-                "name": "Footer31"
-              }
-            },
-            {
-              "name": "colDay30",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill30",
-              "header": {
-                "name": "hdrDay30",
-                "text": "30"
-              },
-              "footer": {
-                "name": "Footer32"
-              }
-            },
-            {
-              "name": "colDay31",
-              "dataSource": "This.blank",
-              "enterable": false,
-              "width": 22,
-              "minWidth": 22,
-              "resizable": false,
-              "truncateMode": "none",
-              "rowFillSource": "This.fill31",
-              "header": {
-                "name": "hdrDay31",
-                "text": "31"
-              },
-              "footer": {
-                "name": "Footer33"
-              }
-            }
-          ]
-        },
-        "btnEdit": {
-          "type": "button",
-          "text": "編集",
-          "left": 864,
-          "top": 16,
-          "width": 70,
-          "height": 24,
-          "method": "ObjectMethods/btnEdit.4dm",
-          "events": [
-            "onClick"
-          ]
-        }
-      }
-    }
-  ],
-  "editor": {
-    "activeView": "View 1",
-    "defaultView": "View 1",
-    "views": {
-      "View 1": {}
-    }
-  }
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1034,
+	"windowMinHeight": 610,
+	"windowMaxWidth": 1034,
+	"windowMaxHeight": 610,
+	"rightMargin": 16,
+	"bottomMargin": 22,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "簡易プロジェクト管理",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"btnPrev": {
+					"type": "button",
+					"text": "◀",
+					"left": 16,
+					"top": 16,
+					"width": 36,
+					"height": 24,
+					"method": "ObjectMethods/btnPrev.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"btnToday": {
+					"type": "button",
+					"text": "今日",
+					"left": 60,
+					"top": 16,
+					"width": 70,
+					"height": 24,
+					"method": "ObjectMethods/btnToday.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"btnNext": {
+					"type": "button",
+					"text": "▶",
+					"left": 138,
+					"top": 16,
+					"width": 36,
+					"height": 24,
+					"method": "ObjectMethods/btnNext.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"rangeText": {
+					"type": "input",
+					"dataSource": "Form.rangeText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 190,
+					"top": 18,
+					"width": 220,
+					"height": 20,
+					"multiline": "no"
+				},
+				"btnAdd": {
+					"type": "button",
+					"text": "追加",
+					"left": 790,
+					"top": 16,
+					"width": 70,
+					"height": 24,
+					"method": "ObjectMethods/btnAdd.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 938,
+					"top": 16,
+					"width": 70,
+					"height": 24,
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"lbGantt": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.rows",
+					"currentItemSource": "Form.selected",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"scrollbarHorizontal": "hidden",
+					"scrollbarVertical": "automatic",
+					"hideExtraBlankRows": true,
+					"lockedColumnCount": 2,
+					"left": 16,
+					"top": 48,
+					"width": 1002,
+					"height": 540,
+					"method": "ObjectMethods/lbGantt.4dm",
+					"events": [
+						"onDoubleClick",
+						"onSelectionChange"
+					],
+					"selectionMode": "single",
+					"columns": [
+						{
+							"name": "colLabel",
+							"dataSource": "This.label",
+							"enterable": false,
+							"width": 230,
+							"minWidth": 230,
+							"truncateMode": "none",
+							"rowStyleSource": "This.rowStyle",
+							"header": {
+								"name": "hdrLabel",
+								"text": "プロジェクト / 作業"
+							},
+							"footer": {
+								"name": "Footer1"
+							}
+						},
+						{
+							"name": "colAssignee",
+							"dataSource": "This.assignee",
+							"enterable": false,
+							"width": 90,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrAssignee",
+								"text": "担当者"
+							},
+							"footer": {
+								"name": "Footer2"
+							}
+						},
+						{
+							"name": "colDay01",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill01",
+							"header": {
+								"name": "hdrDay01",
+								"text": "1"
+							},
+							"footer": {
+								"name": "Footer3"
+							}
+						},
+						{
+							"name": "colDay02",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill02",
+							"header": {
+								"name": "hdrDay02",
+								"text": "2"
+							},
+							"footer": {
+								"name": "Footer4"
+							}
+						},
+						{
+							"name": "colDay03",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill03",
+							"header": {
+								"name": "hdrDay03",
+								"text": "3"
+							},
+							"footer": {
+								"name": "Footer5"
+							}
+						},
+						{
+							"name": "colDay04",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill04",
+							"header": {
+								"name": "hdrDay04",
+								"text": "4"
+							},
+							"footer": {
+								"name": "Footer6"
+							}
+						},
+						{
+							"name": "colDay05",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill05",
+							"header": {
+								"name": "hdrDay05",
+								"text": "5"
+							},
+							"footer": {
+								"name": "Footer7"
+							}
+						},
+						{
+							"name": "colDay06",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill06",
+							"header": {
+								"name": "hdrDay06",
+								"text": "6"
+							},
+							"footer": {
+								"name": "Footer8"
+							}
+						},
+						{
+							"name": "colDay07",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill07",
+							"header": {
+								"name": "hdrDay07",
+								"text": "7"
+							},
+							"footer": {
+								"name": "Footer9"
+							}
+						},
+						{
+							"name": "colDay08",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill08",
+							"header": {
+								"name": "hdrDay08",
+								"text": "8"
+							},
+							"footer": {
+								"name": "Footer10"
+							}
+						},
+						{
+							"name": "colDay09",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill09",
+							"header": {
+								"name": "hdrDay09",
+								"text": "9"
+							},
+							"footer": {
+								"name": "Footer11"
+							}
+						},
+						{
+							"name": "colDay10",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill10",
+							"header": {
+								"name": "hdrDay10",
+								"text": "10"
+							},
+							"footer": {
+								"name": "Footer12"
+							}
+						},
+						{
+							"name": "colDay11",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill11",
+							"header": {
+								"name": "hdrDay11",
+								"text": "11"
+							},
+							"footer": {
+								"name": "Footer13"
+							}
+						},
+						{
+							"name": "colDay12",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill12",
+							"header": {
+								"name": "hdrDay12",
+								"text": "12"
+							},
+							"footer": {
+								"name": "Footer14"
+							}
+						},
+						{
+							"name": "colDay13",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill13",
+							"header": {
+								"name": "hdrDay13",
+								"text": "13"
+							},
+							"footer": {
+								"name": "Footer15"
+							}
+						},
+						{
+							"name": "colDay14",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill14",
+							"header": {
+								"name": "hdrDay14",
+								"text": "14"
+							},
+							"footer": {
+								"name": "Footer16"
+							}
+						},
+						{
+							"name": "colDay15",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill15",
+							"header": {
+								"name": "hdrDay15",
+								"text": "15"
+							},
+							"footer": {
+								"name": "Footer17"
+							}
+						},
+						{
+							"name": "colDay16",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill16",
+							"header": {
+								"name": "hdrDay16",
+								"text": "16"
+							},
+							"footer": {
+								"name": "Footer18"
+							}
+						},
+						{
+							"name": "colDay17",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill17",
+							"header": {
+								"name": "hdrDay17",
+								"text": "17"
+							},
+							"footer": {
+								"name": "Footer19"
+							}
+						},
+						{
+							"name": "colDay18",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill18",
+							"header": {
+								"name": "hdrDay18",
+								"text": "18"
+							},
+							"footer": {
+								"name": "Footer20"
+							}
+						},
+						{
+							"name": "colDay19",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill19",
+							"header": {
+								"name": "hdrDay19",
+								"text": "19"
+							},
+							"footer": {
+								"name": "Footer21"
+							}
+						},
+						{
+							"name": "colDay20",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill20",
+							"header": {
+								"name": "hdrDay20",
+								"text": "20"
+							},
+							"footer": {
+								"name": "Footer22"
+							}
+						},
+						{
+							"name": "colDay21",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill21",
+							"header": {
+								"name": "hdrDay21",
+								"text": "21"
+							},
+							"footer": {
+								"name": "Footer23"
+							}
+						},
+						{
+							"name": "colDay22",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill22",
+							"header": {
+								"name": "hdrDay22",
+								"text": "22"
+							},
+							"footer": {
+								"name": "Footer24"
+							}
+						},
+						{
+							"name": "colDay23",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill23",
+							"header": {
+								"name": "hdrDay23",
+								"text": "23"
+							},
+							"footer": {
+								"name": "Footer25"
+							}
+						},
+						{
+							"name": "colDay24",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill24",
+							"header": {
+								"name": "hdrDay24",
+								"text": "24"
+							},
+							"footer": {
+								"name": "Footer26"
+							}
+						},
+						{
+							"name": "colDay25",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill25",
+							"header": {
+								"name": "hdrDay25",
+								"text": "25"
+							},
+							"footer": {
+								"name": "Footer27"
+							}
+						},
+						{
+							"name": "colDay26",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill26",
+							"header": {
+								"name": "hdrDay26",
+								"text": "26"
+							},
+							"footer": {
+								"name": "Footer28"
+							}
+						},
+						{
+							"name": "colDay27",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill27",
+							"header": {
+								"name": "hdrDay27",
+								"text": "27"
+							},
+							"footer": {
+								"name": "Footer29"
+							}
+						},
+						{
+							"name": "colDay28",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill28",
+							"header": {
+								"name": "hdrDay28",
+								"text": "28"
+							},
+							"footer": {
+								"name": "Footer30"
+							}
+						},
+						{
+							"name": "colDay29",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill29",
+							"header": {
+								"name": "hdrDay29",
+								"text": "29"
+							},
+							"footer": {
+								"name": "Footer31"
+							}
+						},
+						{
+							"name": "colDay30",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill30",
+							"header": {
+								"name": "hdrDay30",
+								"text": "30"
+							},
+							"footer": {
+								"name": "Footer32"
+							}
+						},
+						{
+							"name": "colDay31",
+							"dataSource": "This.blank",
+							"enterable": false,
+							"width": 22,
+							"minWidth": 22,
+							"resizable": false,
+							"truncateMode": "none",
+							"rowFillSource": "This.fill31",
+							"header": {
+								"name": "hdrDay31",
+								"text": "31"
+							},
+							"footer": {
+								"name": "Footer33"
+							}
+						}
+					]
+				},
+				"btnEdit": {
+					"type": "button",
+					"text": "編集",
+					"left": 864,
+					"top": 16,
+					"width": 70,
+					"height": 24,
+					"method": "ObjectMethods/btnEdit.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	],
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
+	}
 }
