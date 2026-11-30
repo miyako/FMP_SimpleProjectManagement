@@ -25,12 +25,15 @@ For each ($e; $esColors)
 End for each
 
 $expanded:=New object()
+var $projName : Object
+$projName:=New object()
 $esTasks:=ds.Tasks.all().orderBy("sortMain asc, sortSub asc")
 
 For each ($t; $esTasks)
 	$isProject:=($t.sortSub=1)
 	If ($isProject)
 		$expanded[String($t.sortMain)]:=$t.isExpanded
+		$projName[String($t.sortMain)]:=$t.projectName
 	Else
 		// skip task rows of collapsed projects
 		If (Not(Bool($expanded[String($t.sortMain)])))
@@ -41,6 +44,7 @@ For each ($t; $esTasks)
 	$row:=New object()
 	$row.id:=$t.id
 	$row.isProject:=$isProject
+	$row.projectName:=$projName[String($t.sortMain)]
 	$row.rowStyle:=(Choose($isProject; 1; 0))  // 1 = bold for project header rows
 	If ($isProject)
 		$row.label:=$t.projectName

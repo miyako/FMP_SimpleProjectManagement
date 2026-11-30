@@ -38,11 +38,16 @@ including the trailing space of `2024○○○○ゼリー `).
 - **Per-cell coloring** — each day cell is filled with the task's palette
   color on working days inside `開始日…終了日`, with weekend shading
   (`#F2F2F2`) and a neutral fallback for unassigned colors.
-- **Task editor** — double click a task row (or 追加) opens a modal dialog
-  with project/color dropdowns and date pickers. New tasks use the
-  original's *linked registration*: attach to an existing project (sorted
-  last) or create a new project header row; an empty task name creates the
-  project header only.
+- **Task editor** — double click a task row (or 追加 / 編集) opens a modal
+  dialog with project/color dropdowns and date pickers. Double clicking an
+  **empty day cell** opens the add dialog with the clicked date and the
+  row's project pre-selected; a **filled day cell** opens the editor for
+  that row's record. New tasks use the original's *linked registration*:
+  attach to an existing project (sorted last) or create a new project
+  header row; an empty task name creates the project header only.
+- **Selection-aware buttons** — 編集 is enabled while a task row is
+  selected, 削除 while any row is selected; both disable when the rows are
+  rebuilt (which clears the selection).
 - **削除** deletes a task row, or the whole project (header + tasks) for a
   project row, after confirmation.
 

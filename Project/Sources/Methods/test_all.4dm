@@ -24,6 +24,7 @@ ASSERT($row.fill01="#FFE97F"; "project 1 covers 2024-01-15 with color 1")
 
 $row:=$rows[1]
 ASSERT($row.label="    企画検討"; "task label indented")
+ASSERT($row.projectName="2024○○○○ゼリー "; "task rows carry their project name")
 ASSERT($row.fill01="#B5E090"; "task 企画検討 covers 2024-01-15 with color 2")
 ASSERT($row.fill31="#B5E090"; "task 企画検討 still covers 2024-02-14")
 ASSERT($row.assignee=""; "task rows carry no assignee")

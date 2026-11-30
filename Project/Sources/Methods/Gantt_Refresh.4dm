@@ -15,3 +15,5 @@ For ($d; 1; 31)
 End for
 
 Form.rangeText:=String(Form.windowStart; "yyyy/MM/dd")+" - "+String(Form.windowStart+30; "yyyy/MM/dd")
+
+Gantt_SyncButtons

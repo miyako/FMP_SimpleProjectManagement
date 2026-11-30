@@ -5,14 +5,8 @@ Case of
 		End if
 		Form.selected:=Null
 		Gantt_Refresh
+	: (FORM Event.code=On Selection Change)
+		Gantt_SyncButtons
 	: (FORM Event.code=On Double Clicked)
-		If (Form.selected=Null)
-			return
-		End if
-		If (Bool(Form.selected.isProject))
-			Gantt_ToggleExpand
-		Else
-			Task_OpenEditor(Form.selected.id)
-			Gantt_Refresh
-		End if
+		Gantt_DoubleClick
 End case

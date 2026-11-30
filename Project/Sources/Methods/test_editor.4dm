@@ -97,5 +97,16 @@ ASSERT($t.projectName="テスト新規プロジェクト"; "project name saved")
 ASSERT($t.assignee="佐藤"; "assignee saved on header")
 ASSERT(ds.Tasks.query("sortMain = :1 AND sortSub > 1"; $maxMain).length=0; "empty task name creates header only")
 
+// presets from a double click on an empty Gantt cell: project pre-selected,
+// dates start on the clicked day
+FORM LOAD("TaskEdit"; $form)
+$form.taskID:=-1
+$form.preset:=New object("projectName"; "2024○○○○ゼリー "; "dateStart"; !2024-03-01!)
+TaskEdit_Init
+ASSERT($form.dropProject.index=0; "preset selects the row's project in the dropdown")
+ASSERT($form.dateStart=!2024-03-01!; "preset sets the start date")
+ASSERT($form.dateEnd=!2024-03-01!; "preset sets the end date")
+FORM UNLOAD
+
 LOG EVENT(Into system standard outputs; "PASS test_editor")
 QUIT 4D

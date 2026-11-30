@@ -51,6 +51,20 @@ Form.dateEnd:=Current date
 If (Form.isNew)
 	OBJECT SET VISIBLE(*; "inpNewProject"; False)
 	OBJECT SET VISIBLE(*; "inpAssignee"; False)
+	If (Not(Undefined(Form.preset)))
+		// presets from a double click on a Gantt cell: pre-select the row's
+		// project and start the task on the clicked day
+		If (Not(Undefined(Form.preset.projectName)))
+			$idx:=Form.dropProject.values.indexOf(Form.preset.projectName)
+			If ($idx>=0)
+				Form.dropProject.index:=$idx
+			End if
+		End if
+		If (Not(Undefined(Form.preset.dateStart)))
+			Form.dateStart:=Form.preset.dateStart
+			Form.dateEnd:=Form.preset.dateStart
+		End if
+	End if
 Else
 	$t:=ds.Tasks.get(Form.taskID)
 	If ($t=Null)
